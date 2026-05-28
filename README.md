@@ -1,6 +1,6 @@
 # rollouts-plugin-gcp-metrics
 
-An [argo-rollouts](https://github.com/argoproj/argo-rollouts) metric provider plugin that runs canary analysis against [Google Cloud Monitoring](https://cloud.google.com/monitoring/docs).
+An [argo-rollouts](https://github.com/argoproj/argo-rollouts) metric provider plugin that evaluates [Google Cloud Monitoring](https://cloud.google.com/monitoring/docs) metrics for `AnalysisRun`s.
 
 Two query modes are supported (exactly one per metric):
 
@@ -45,8 +45,7 @@ metadata:
   name: argo-rollouts-config
   namespace: argo-rollouts
 data:
-  plugins: |-
-    metrics:
+  metricProviderPlugins: |-
     - name: "argoproj-labs/gcp-metric-plugin"
       location: "https://example.com/path/to/rollouts-plugin-gcp-metrics-linux-amd64"
       # sha256: "..."  # optional
